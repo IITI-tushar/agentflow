@@ -1,0 +1,40 @@
+# Starts everything: PostgreSQL + Redis + backend + frontend.  Run: docker compose up --build
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agentflow
+      POSTGRES_PASSWORD: agentflow
+      POSTGRES_DB: agentflow
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentflow"]
+      interval: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://agentflow:agentflow@postgres:5432/agentflow
+      REDIS_URL: redis://redis:6379/0
+      SELF_URL: http://localhost:8000
+      LLM_API_KEY: ${LLM_API_KEY:-}        # empty = mock LLM
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-20b}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_TARGET: http://backend:8000
+    depends_on: [backend]
+
+volumes:
+  pgdata:
