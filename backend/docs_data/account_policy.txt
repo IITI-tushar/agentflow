@@ -1,0 +1,6 @@
+Account Policy
+To reset a password, use the Forgot Password link on the login page.
+Reset links expire after 1 hour for safety.
+After 5 wrong password attempts the account is locked for 30 minutes.
+Customers can delete their account at any time from the settings page.
+Two factor login can be turned on in the security tab of the settings page.

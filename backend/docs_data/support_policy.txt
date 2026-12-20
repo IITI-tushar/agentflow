@@ -1,0 +1,8 @@
+Support Policy
+Any outage, crash or checkout page that is down is a HIGH priority ticket.
+High priority tickets must be escalated to the on-call engineer within 15 minutes.
+Questions about invoices, passwords or feature requests are LOW priority.
+Low priority tickets get an automatic reply and are answered within 2 days.
+Data loss, a security breach or a customer charged twice is a HIGH priority ticket.
+Slow pages, typos and small visual bugs are LOW priority.
+Tickets that ask for a refund, a feature or help using the product are LOW priority.

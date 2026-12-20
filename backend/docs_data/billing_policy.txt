@@ -1,0 +1,6 @@
+Billing Policy
+Invoices are emailed on the first day of every month.
+Customers can switch between monthly and yearly plans at any time.
+Yearly plans get two months free compared with monthly billing.
+Failed card payments are retried 3 times over 7 days before the plan is paused.
+Business customers can add a tax number to their invoices in the billing page.
